@@ -1,5 +1,6 @@
 ---
 name: nextjs-colocation-architecture
+license: MIT
 description: >-
   Organize, build, refactor, or document fullstack React and Next.js App Router
   projects with src-level app and shared folders, feature Route Groups,

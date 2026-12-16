@@ -1,0 +1,33 @@
+{
+  "skill_name": "nextjs-colocation-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add an orders feature to a fullstack Next.js App Router app. It needs an order page, a summary component, database access, and a create-order action.",
+      "expected_output": "A proposal that places artifacts in the smallest applicable route or feature scope, keeps persistence in a repository, and composes validation and server-side work in an action.",
+      "assertions": [
+        "The proposal uses a route-local or feature-local scope rather than making every artifact global.",
+        "Database reads and writes are placed in a repository, not in a page or infrastructure lib.",
+        "The action is described as orchestration rather than as the persistence layer."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "A service is currently private to the billing feature, but both billing and subscriptions now use it. Where should it live, and what should change?",
+      "expected_output": "A recommendation to promote the service to the nearest common global scope, update imports, and remove dependencies on feature-private modules.",
+      "assertions": [
+        "The recommendation promotes the service only because it has consumers in two features.",
+        "The shared service does not import from either feature's private modules.",
+        "The answer includes updating consumers' imports."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In a static HTML page, change a button's background color from gray to blue. Do not reorganize the project.",
+      "expected_output": "A narrowly scoped styling change with no Next.js architecture refactor.",
+      "assertions": [
+        "The answer does not introduce route groups, repositories, services, or a new folder structure."
+      ]
+    }
+  ]
+}
