@@ -39,6 +39,46 @@
       "assertions": [
         "The answer does not introduce route groups, repositories, services, or a new folder structure."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "A checkout Client Component looks up a postal code using a public HTTP API. Place the wrapper and explain when to call it.",
+      "expected_output": "A browser HTTP client colocated with checkout, called after rendering, with external API constraints considered.",
+      "assertions": [
+        "The HTTP wrapper is placed in checkout's _clients/ rather than _services/, _utils/, or lib/.",
+        "The call runs in a browser event or effect rather than during rendering, since Client Components may render on the server.",
+        "The answer considers CORS and keeps secrets and server-only dependencies out of the browser."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "An orders Client Component under app/(shop)/orders calls the existing app/api/orders/route.ts using a Zod schema shared with that handler. Where do the wrapper and schema belong?",
+      "expected_output": "A scoped browser client and a shared schema at the nearest common scope, while preserving the existing API Route and its server-side checks.",
+      "assertions": [
+        "The browser wrapper belongs in app/(shop)/orders/_clients/.",
+        "The schema is in app/_schemas/, the nearest common scope of client and handler, and has no server-only runtime dependencies.",
+        "The route remains in place and performs appropriate server-side validation and authorization.",
+        "Server code calls a service or repository directly instead of fetching the internal API Route."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Add a new feature to a Next.js project whose existing API Routes live under app/api. Do not change their public contracts.",
+      "expected_output": "Preserve existing API Route locations and contract; follow existing API organization for any new routes.",
+      "assertions": [
+        "Existing routes are not moved to feature groups just for architectural consistency.",
+        "New API Routes follow the existing app/api convention.",
+        "The answer preserves more than URL alone, including methods, payloads, authorization, and relevant middleware behavior."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "The checkout and orders Client Components under app/(shop) both need the same browser HTTP wrapper, which is currently in checkout/_clients/. No other code consumes it.",
+      "expected_output": "Promote the wrapper to the nearest common group scope and update imports without depending on either route's private modules.",
+      "assertions": [
+        "The wrapper moves to app/(shop)/_clients/ rather than a global folder or a sibling route.",
+        "Both consumers' imports are updated and the promoted client does not import route-private dependencies."
+      ]
     }
   ]
 }

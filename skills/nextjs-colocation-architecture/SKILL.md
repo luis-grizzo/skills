@@ -4,10 +4,11 @@ license: MIT
 description: >-
   Organize, build, refactor, or document fullstack React and Next.js App Router
   projects with app and shared folders in either src/ or the project root,
-  flexible Route Groups, private folders, services, repositories, guards,
-  colocated tests, and naming conventions. Activate for structural changes or
-  architecture guides. Do not activate for isolated styling or routine UI changes
-  that do not affect project structure.
+  flexible Route Groups, private folders, HTTP clients, services, repositories,
+  guards, colocated tests, and naming conventions. Activate for construction,
+  targeted refactoring, or architecture guides. For an explicit multi-module or
+  project-wide migration, also use nextjs-colocation-migration. Do not activate
+  for isolated styling or routine UI changes that do not affect project structure.
 ---
 
 # Next.js Colocation Architecture
@@ -37,7 +38,8 @@ When producing a proposal or implementation:
 - Update imports and remove private dependencies when promoting shared code.
 - Separate server authorization, persistence, external services, and visual
   presentation.
-- Preserve Next.js entry filenames and existing public route URLs.
+- Preserve Next.js entry filenames. Preserve existing route URLs and API
+  contracts unless the user explicitly authorizes a contract change.
 - Validate the scope boundaries, names, imports, and test placement for the
   affected files.
 
@@ -57,9 +59,21 @@ for the user. Keep the implementation summary concise.
   Zod validation, guards, repository/service calls, and `revalidatePath`.
 - Use `_repositories/` for ORM/database reads and writes. Export only async
   functions; do not use classes.
-- Use `_services/` for external HTTP API calls and complex orchestration shared
-  by Server Actions and API Routes.
-- Never fetch internal `/api/...` routes from server code; call the service or repository directly.
+- Use `_services/` for server-side external HTTP API calls and complex
+  orchestration shared by Server Actions and API Routes.
+- Use `_clients/` for HTTP wrappers executed in the browser, whether they call
+  internal API Routes or public external APIs. Place them in the smallest scope
+  containing their consumers; promote to `clients/` when globally shared.
+- Never fetch internal `/api/...` routes from server code; call the service or
+  repository directly. Browser code may call internal API Routes; those routes
+  must enforce server-side validation, authentication, and authorization as
+  appropriate.
+- Client Components may render on the server: importing a client wrapper does
+  not ensure browser execution. Run browser-only calls in an event or effect,
+  not during rendering. Keep secrets and server-only dependencies out of client
+  code; check CORS and exposure of data for direct external calls. Where supported
+  by the project, `client-only` can guard imports but does not guarantee runtime
+  execution in the browser.
 - Add `import 'server-only'` as the first line of implementation modules in
   private or shared repositories, guards, and services, including those without
   secrets. Exclude tests and type-only files from this import requirement.
@@ -67,6 +81,9 @@ for the user. Keep the implementation summary concise.
   access checks; `_types/` for interfaces/types; `_enums/` for enums/constants;
   `_utils/` for small, general-purpose utility functions specific to the
   current scope; and `_hooks/` for feature-exclusive client hooks.
+- Put schemas and types used by both browser clients and server handlers in
+  `_schemas/` and `_types/` at their nearest common scope. Keep shared runtime
+  schemas free of server-only dependencies.
 - Keep a simple custom hook in a single `use-something.ts` file directly in
   `_hooks/` or `hooks/`. Put hooks with Context/Provider in
   `something-context/` with `something-provider.tsx`, `use-something.ts`, and
@@ -97,6 +114,7 @@ project-root/
 │   │       │   │       └── index.ts
 │   │       │   ├── orders/
 │   │       │   │   ├── page.tsx
+│   │       │   │   ├── _clients/orders.ts
 │   │       │   │   ├── _components/order-summary.tsx
 │   │       │   │   └── _repositories/
 │   │       │   │       ├── order.ts
@@ -126,9 +144,9 @@ project-root/
     source scopes, or otherwise share the source root as their nearest common
     ancestor.
 - Global folders under `<source-root>/` are `components/`, `actions/`,
-  `repositories/`, `services/`, `schemas/`, `guards/`, `types/`, `enums/`,
-  `utils/`, and `hooks/`. On promotion, update imports and remove private
-  dependencies.
+  `repositories/`, `services/`, `clients/`, `schemas/`, `guards/`, `types/`,
+  `enums/`, `utils/`, and `hooks/`. On promotion, update imports and remove
+  private dependencies.
 - Reserve `<source-root>/lib/` for instantiating and exporting infrastructure or
   third-party clients/singletons (database/ORM, auth, payment, email, storage).
   Never place business rules or queries there.
@@ -137,9 +155,18 @@ project-root/
   ancestor-private modules import descendant-private modules. Do not import
   private modules from a sibling group or segment; promote shared code to the
   nearest common ancestor.
-- Place API Routes in the appropriate group, e.g.
-  `<source-root>/app/.../(feature)/api/.../route.ts`; import services from their
+- Preserve existing API Route locations and project conventions by default;
+  move routes to fit this structure only when the user explicitly requests or
+  consents to the move. For new routes, follow existing project conventions or,
+  if absent, choose an appropriate feature scope. Import services from their
   nearest common ancestor.
+- Treat API Routes as compatibility boundaries. Preserve their URLs, methods,
+  request and response shapes, status codes, headers, authentication,
+  authorization, caching, and relevant middleware and rewrite behavior unless
+  the user explicitly authorizes the specific contract change after its impact
+  is explained. Consent to moving a route alone does not authorize breaking its
+  contract. Route Groups do not themselves change URLs, but moving across
+  ordinary segments can.
 
 ## Server and Client Guards
 - Put server guards in private `_guards/` or `<source-root>/guards/`. Use a

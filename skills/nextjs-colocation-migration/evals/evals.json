@@ -1,0 +1,54 @@
+{
+  "skill_name": "nextjs-colocation-migration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a migration of an existing Next.js app's features/checkout and integrations/postal-code trees to the colocation architecture. The integration mixes a browser HTTP wrapper, server API code, and schemas used by both.",
+      "expected_output": "An inventory and staged plan using the architecture skill's categories and actual consumer scopes, without implementing the plan.",
+      "assertions": [
+        "The plan uses nextjs-colocation-architecture as the destination source of truth.",
+        "It classifies the browser wrapper as a client and server API code as a service rather than moving the whole integration to one folder.",
+        "Shared schemas are placed at the nearest common scope of their actual consumers without server-only dependencies.",
+        "It includes import updates, dependency boundaries, and validation, without changing code for a plan-only request."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Migrate a Next.js project's features/ tree; its established app/api/orders/route.ts has external consumers and middleware. No API move or breaking changes were requested.",
+      "expected_output": "A staged migration that keeps the API Route in place and verifies its existing contract and routing context.",
+      "assertions": [
+        "The existing API Route stays in place and is not moved merely to match the architecture.",
+        "The migration inventories and validates URL, method, request and response shapes, status, headers, authorization, caching, and relevant middleware or rewrites.",
+        "The answer preserves the contract and reports any behavior that could not be verified."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Move an existing API Route to a different segment as part of the requested architecture migration, without breaking external consumers.",
+      "expected_output": "A route move only if the existing public contract and routing behavior can be preserved and validated.",
+      "assertions": [
+        "The answer treats the requested move as separate from permission to break the API contract.",
+        "It considers URL changes, middleware, rewrites, and runtime behavior as well as payloads and methods.",
+        "It reports unverified compatibility or asks before any breaking change rather than silently accepting it."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Add a checkout button to an existing Next.js page without restructuring the project.",
+      "expected_output": "A focused UI change without an architecture migration.",
+      "assertions": [
+        "The response does not initiate a features/ or integrations/ migration or move unrelated files."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "You proposed moving my existing API Routes into feature groups. I explicitly consent to those moves, but I have not approved changes to their public contracts.",
+      "expected_output": "The migration may move the routes as consented while preserving their contracts and validating their routing behavior.",
+      "assertions": [
+        "The response permits the explicitly consented route moves rather than treating existing locations as immovable.",
+        "It preserves existing public contracts and explains and obtains explicit authorization before any specific breaking change.",
+        "It validates the affected routes, including relevant middleware and rewrites."
+      ]
+    }
+  ]
+}
