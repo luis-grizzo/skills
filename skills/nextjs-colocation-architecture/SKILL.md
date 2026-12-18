@@ -65,7 +65,8 @@ for the user. Keep the implementation summary concise.
   secrets. Exclude tests and type-only files from this import requirement.
 - Use `_schemas/` for Zod schemas and `z.infer` types; `_guards/` for server
   access checks; `_types/` for interfaces/types; `_enums/` for enums/constants;
-  and `_hooks/` for feature-exclusive client hooks.
+  `_utils/` for small, general-purpose utility functions specific to the
+  current scope; and `_hooks/` for feature-exclusive client hooks.
 - Keep a simple custom hook in a single `use-something.ts` file directly in
   `_hooks/` or `hooks/`. Put hooks with Context/Provider in
   `something-context/` with `something-provider.tsx`, `use-something.ts`, and
@@ -85,9 +86,9 @@ project-root/
 │   │   ├── layout.tsx
 │   │   ├── (public)/login/page.tsx
 │   │   └── (private)/
-│   │       ├── _guards/auth.guard.ts
+│   │       ├── _guards/auth.ts
 │   │       ├── (commerce)/
-│   │       │   ├── _services/payment.service.ts
+│   │       │   ├── _services/payment.ts
 │   │       │   ├── _hooks/
 │   │       │   │   ├── use-cart-total.ts
 │   │       │   │   └── cart-context/
@@ -98,8 +99,8 @@ project-root/
 │   │       │   │   ├── page.tsx
 │   │       │   │   ├── _components/order-summary.tsx
 │   │       │   │   └── _repositories/
-│   │       │   │       ├── order.repository.ts
-│   │       │   │       └── order.repository.test.ts
+│   │       │   │       ├── order.ts
+│   │       │   │       └── order.test.ts
 │   │       │   ├── checkout/page.tsx
 │   │       │   └── api/payments/route.ts
 │   │       └── (account)/profile/page.tsx
@@ -125,8 +126,9 @@ project-root/
     source scopes, or otherwise share the source root as their nearest common
     ancestor.
 - Global folders under `<source-root>/` are `components/`, `actions/`,
-  `repositories/`, `services/`, `schemas/`, `guards/`, `types/`, `enums/`, and
-  `hooks/`. On promotion, update imports and remove private dependencies.
+  `repositories/`, `services/`, `schemas/`, `guards/`, `types/`, `enums/`,
+  `utils/`, and `hooks/`. On promotion, update imports and remove private
+  dependencies.
 - Reserve `<source-root>/lib/` for instantiating and exporting infrastructure or
   third-party clients/singletons (database/ORM, auth, payment, email, storage).
   Never place business rules or queries there.
@@ -140,8 +142,9 @@ project-root/
   nearest common ancestor.
 
 ## Server and Client Guards
-- Put server guards in private `_guards/` or `<source-root>/guards/` as
-  `*.guard.ts`.
+- Put server guards in private `_guards/` or `<source-root>/guards/`. Use a
+  `.guard.ts` suffix when it adds useful context or distinguishes the file from
+  another module with the same base name.
   Check access in pages, layouts, actions, and API Routes as appropriate; use
   `redirect()` or authorization errors and return suitable HTTP errors for APIs.
 - Put visual JSX wrappers such as `role-guard.tsx` in `_components/` or
@@ -160,9 +163,14 @@ project-root/
   `enum PaymentStatus { PENDING = 'PENDING' }`.
 - Use `camelCase` for variables, functions, hooks (`useCamelCase`), and Zod
   schemas ending in `Schema`, such as `createOrderSchema`.
-- Use `kebab-case` for filenames; add semantic suffixes to non-component modules
-  except hooks and entry files, e.g. `order.repository.ts`, `create-order.action.ts`,
-  `payment.service.ts`, `order.schema.ts`, and `auth.guard.ts`.
+- Use `kebab-case` for filenames. Omit a semantic suffix when the containing
+  folder already identifies the module category, such as `payment.ts` in
+  `_services/`, `waitlist.ts` in `_schemas/`, or `format-birth-date.ts` in
+  `_utils/`. Add suffixes such as `.service.ts`, `.schema.ts`, `.repository.ts`,
+  `.action.ts`, or `.guard.ts` when they add useful context or distinguish
+  modules with the same base name, especially in folders that contain different
+  kinds of modules. Hooks and Next.js entry files follow their specific naming
+  conventions.
 - Preserve `index.ts`, Next.js entry filenames, and the test filename conventions above.
 
 ## Operating Modes
