@@ -153,6 +153,17 @@ project-root/
 - Never import server guards or server-only dependencies into client components;
   keep `next/headers` out of client bundles.
 
+## Contracts and Documentation
+- Document behavior that callers cannot infer from a function's signature or
+  implementation, especially preconditions, meaningful errors, side effects,
+  and invariants.
+- Use JSDoc for exported or shared functions when it helps consumers understand
+  the contract, including through IDE hover. Avoid comments that merely repeat
+  function names or declared types.
+- Prefer types and tests to express contracts where possible. Add comments to
+  internal code only when they clarify non-obvious behavior or a rationale or
+  invariant that should be preserved.
+
 ## Tests and Naming
 - Colocate unit and component tests as `*.test.ts` or `*.test.tsx` beside the
   tested file. Put E2E specs in root `tests/e2e/*.spec.ts` and global setup in
