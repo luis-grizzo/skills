@@ -64,6 +64,10 @@ for the user. Keep the implementation summary concise.
 - Use `_clients/` for HTTP wrappers executed in the browser, whether they call
   internal API Routes or public external APIs. Place them in the smallest scope
   containing their consumers; promote to `clients/` when globally shared.
+  `_clients/` means wrappers that are called by browser code. Do not use
+  `.client.ts` as a convention for infrastructure or third-party clients:
+  those belong in `lib/` under names that describe their role, such as
+  `database.ts`, `stripe.ts`, or `auth.ts`.
 - Never fetch internal `/api/...` routes from server code; call the service or
   repository directly. Browser code may call internal API Routes; those routes
   must enforce server-side validation, authentication, and authorization as
@@ -169,9 +173,7 @@ project-root/
   ordinary segments can.
 
 ## Server and Client Guards
-- Put server guards in private `_guards/` or `<source-root>/guards/`. Use a
-  `.guard.ts` suffix when it adds useful context or distinguishes the file from
-  another module with the same base name.
+- Put server guards in private `_guards/` or `<source-root>/guards/`.
   Check access in pages, layouts, actions, and API Routes as appropriate; use
   `redirect()` or authorization errors and return suitable HTTP errors for APIs.
 - Put visual JSX wrappers such as `role-guard.tsx` in `_components/` or
@@ -201,15 +203,15 @@ project-root/
   `enum PaymentStatus { PENDING = 'PENDING' }`.
 - Use `camelCase` for variables, functions, hooks (`useCamelCase`), and Zod
   schemas ending in `Schema`, such as `createOrderSchema`.
-- Use `kebab-case` for filenames. Omit a semantic suffix when the containing
-  folder already identifies the module category, such as `payment.ts` in
-  `_services/`, `waitlist.ts` in `_schemas/`, or `format-birth-date.ts` in
-  `_utils/`. Add suffixes such as `.service.ts`, `.schema.ts`, `.repository.ts`,
-  `.action.ts`, or `.guard.ts` when they add useful context or distinguish
-  modules with the same base name, especially in folders that contain different
-  kinds of modules. Hooks and Next.js entry files follow their specific naming
-  conventions.
-- Preserve `index.ts`, Next.js entry filenames, and the test filename conventions above.
+- Use `kebab-case` for filenames. Name modules by their responsibility; let the
+  containing folder indicate the category, for example `payment.ts` in
+  `_services/`, `waitlist.ts` in `_schemas/`, and `format-birth-date.ts` in
+  `_utils/`. When a responsibility is ambiguous, make the name more descriptive
+  instead of adding a standardized semantic suffix. Do not use `.client.ts` for
+  infrastructure or third-party clients in `lib/`; use a name such as
+  `database.ts`, `stripe.ts`, or `auth.ts`.
+- Preserve the explicit exceptions: `index.ts`, Next.js entry filenames, hooks'
+  specific naming conventions, and the test filename conventions above.
 
 ## Operating Modes
 ### Mode 1 — Build and refactor (automatic)

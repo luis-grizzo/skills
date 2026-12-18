@@ -79,6 +79,16 @@
         "The wrapper moves to app/(shop)/_clients/ rather than a global folder or a sibling route.",
         "Both consumers' imports are updated and the promoted client does not import route-private dependencies."
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Name files for a font utility in _utils/, a database singleton in lib/, and a browser API wrapper in a route-local _clients/ folder. Avoid category suffixes unless the exception is required.",
+      "expected_output": "Kebab-case responsibility names; folder categories provide context; lib infrastructure has a descriptive name and no .client.ts suffix.",
+      "assertions": [
+        "The utility and browser wrapper use descriptive kebab-case names without standardized category suffixes.",
+        "Infrastructure in lib/ is named for its responsibility, such as database.ts or stripe.ts, rather than database.client.ts.",
+        "_clients/ is identified as browser-called wrappers, not infrastructure clients in lib/."
+      ]
     }
   ]
 }
