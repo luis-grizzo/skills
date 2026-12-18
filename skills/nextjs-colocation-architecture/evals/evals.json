@@ -14,15 +14,26 @@
     {
       "id": 2,
       "prompt": "A service is currently private to the billing feature, but both billing and subscriptions now use it. Where should it live, and what should change?",
-      "expected_output": "A recommendation to promote the service to the nearest common global scope, update imports, and remove dependencies on feature-private modules.",
+      "expected_output": "A recommendation to promote the service to the nearest common scope, update imports, and remove dependencies on feature-private modules.",
       "assertions": [
-        "The recommendation promotes the service only because it has consumers in two features.",
+        "The recommendation promotes the service to the features' nearest common ancestor, not automatically to global scope.",
         "The shared service does not import from either feature's private modules.",
         "The answer includes updating consumers' imports."
       ]
     },
     {
       "id": 3,
+      "prompt": "Organize public login routes and private commerce and account features in a Next.js App Router project. Both private features use an auth guard, and the login route must remain public.",
+      "expected_output": "A proposal that nests feature groups under a private group, shares the guard at that group's scope, and explicitly enforces authorization at appropriate server entry points.",
+      "assertions": [
+        "The route groups organize public and private routes without changing their URLs.",
+        "The shared auth guard lives at the nearest common private group scope rather than being made global.",
+        "The answer does not treat the private route group as authorization and applies server-side checks to the appropriate entry points.",
+        "The login route remains outside the private group and accessible without authentication."
+      ]
+    },
+    {
+      "id": 4,
       "prompt": "In a static HTML page, change a button's background color from gray to blue. Do not reorganize the project.",
       "expected_output": "A narrowly scoped styling change with no Next.js architecture refactor.",
       "assertions": [
