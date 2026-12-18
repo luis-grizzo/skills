@@ -192,15 +192,12 @@ or structure.
 - Enforce scope, promotion, dependency boundaries, guard separation, and names.
 - When a task changes project structure or establishes architectural
   decisions, check whether the project has `.github/copilot-instructions.md`
-  or a root `ARCHITECTURE.md`. Respect the project's preference; if neither
-  exists, use the former when `.github/` exists, otherwise create
-  `ARCHITECTURE.md`.
-- During routine build/refactor tasks, leave an existing marked section
-  unchanged. Update architecture documentation only when explicitly asked to
-  generate or refresh the guide.
-- Preserve all content outside the marked section. If existing guidance
-  conflicts with these rules, surface the discrepancy instead of silently
-  replacing it.
+  or a root `ARCHITECTURE.md`. Respect the project's preference and surface
+  conflicts with existing guidance.
+- Do not create or update architecture documentation in this mode. Create or
+  refresh a guide only in Mode 2, when explicitly requested.
+- If existing guidance conflicts with these rules, surface the discrepancy
+  instead of silently replacing it.
 
 ### Mode 2 — Generate or refresh the repository guide (explicit)
 Use this mode only when the user explicitly requests an architecture guide,
