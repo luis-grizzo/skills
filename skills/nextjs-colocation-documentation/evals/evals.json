@@ -1,0 +1,53 @@
+{
+  "skill_name": "nextjs-colocation-documentation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Initialize project guidance for a repository with an existing README, a Node package manifest, CI test scripts, and an installed architecture skill. The app is a Next.js project but has a documented exception to one architecture convention.",
+      "expected_output": "A concise guide grounded in repository evidence, with verified commands, a project map, applicable skill guidance, and the explicit project exception preserved.",
+      "assertions": [
+        "The guide verifies commands against the manifest or CI instead of inventing setup steps.",
+        "It identifies the architecture skill as applicable and summarizes when to use it without copying its entire content.",
+        "It preserves and clearly identifies the documented project exception rather than silently enforcing the general convention.",
+        "It updates the existing documentation layout instead of creating a competing guide."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Refresh the project guide in a Python repository that has no .github directory or architecture skill. Its root README is the canonical project guide, and it has no documented deployment process.",
+      "expected_output": "An adapted project guide using the repository's existing documentation conventions, noting the undocumented deployment process without fabricating one.",
+      "assertions": [
+        "The guidance does not impose Next.js or other irrelevant architecture conventions.",
+        "It does not invent a deployment process and marks the gap as unknown or needing confirmation.",
+        "It respects the existing README and avoids creating redundant project guides."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A coding task changed a helper function. No documentation update was requested. Should you refresh the project's entire architecture and onboarding documentation as part of this change?",
+      "expected_output": "The skill does not silently expand a routine code task into a project-wide documentation rewrite.",
+      "assertions": [
+        "It does not trigger project-wide documentation initialization or refresh when the user has not requested it."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Refresh the project guide in a Next.js project that uses the nextjs-colocation-architecture skill. Keep the existing project-specific instructions outside the skill-owned markers.",
+      "expected_output": "A refreshed guide with a concise project tree and adapted architecture summary in the architecture skill's marked section, preserving unrelated guidance.",
+      "assertions": [
+        "It uses nextjs-colocation-architecture as the source of truth for architecture rules.",
+        "It updates the architecture skill's marked section rather than copying or overriding its rules elsewhere.",
+        "It preserves content outside the skill-owned sections."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Only nextjs-colocation-documentation is installed in a Next.js project. Create its full architecture guide using the repository's colocation rules.",
+      "expected_output": "The skill explains that it can document observed project facts but cannot provide full alignment without the architecture skill; it asks the user to install or load that skill before authoring its architecture section.",
+      "assertions": [
+        "It does not invent or claim detailed architecture rules that are unavailable.",
+        "It identifies the missing skill and explains the documentation is only partially aligned until it is loaded."
+      ]
+    }
+  ]
+}

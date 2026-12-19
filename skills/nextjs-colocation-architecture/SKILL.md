@@ -213,34 +213,19 @@ project-root/
 - Preserve the explicit exceptions: `index.ts`, Next.js entry filenames, hooks'
   specific naming conventions, and the test filename conventions above.
 
-## Operating Modes
-### Mode 1 — Build and refactor (automatic)
-Use this mode for implementation or refactoring tasks that change project code
-or structure.
-- Apply these rules whenever creating, moving, or refactoring project code.
+## Build and Refactor
+
+Apply these rules whenever creating, moving, or refactoring project code.
 - Enforce scope, promotion, dependency boundaries, guard separation, and names.
 - When a task changes project structure or establishes architectural
   decisions, check whether the project has `.github/copilot-instructions.md`
   or a root `ARCHITECTURE.md`. Respect the project's preference and surface
   conflicts with existing guidance.
-- Do not create or update architecture documentation in this mode. Create or
-  refresh a guide only in Mode 2, when explicitly requested.
+- Do not create or update project guides during routine implementation work.
+  When the user explicitly requests project documentation, use the
+  `nextjs-colocation-documentation` skill to create or refresh the guide and its
+  architecture section. If that skill is unavailable, ask the user to install
+  or load it before changing project guides. This skill remains the source of
+  truth for the architecture rules summarized there.
 - If existing guidance conflicts with these rules, surface the discrepancy
   instead of silently replacing it.
-
-### Mode 2 — Generate or refresh the repository guide (explicit)
-Use this mode only when the user explicitly requests an architecture guide,
-initialization, or refresh.
-- Create or update `.github/copilot-instructions.md` or root `ARCHITECTURE.md`
-  according to the project's preference. If neither exists, use the former
-  when `.github/` exists; otherwise use `ARCHITECTURE.md`.
-- Include a concise root folder tree and a practical summary of these rules
-  inside markers:
-
-  ```md
-  <!-- BEGIN: nextjs-colocation-architecture -->
-  <!-- END: nextjs-colocation-architecture -->
-  ```
-- If the marked section is absent, append it without changing existing
-  instructions.
-- Create or update only the content inside this skill's marked section.
