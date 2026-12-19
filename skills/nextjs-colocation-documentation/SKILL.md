@@ -5,8 +5,8 @@ description: >-
   Document or refresh a consuming project's guide using this repository's
   shared standards, adapted to the project's actual stack, structure, skills,
   and agreements. Use for explicit project-wide documentation, onboarding,
-  inventory, or documentation-alignment requests; not for routine code changes
-  or isolated feature documentation.
+  inventory, documentation-alignment, or durable project-decision record
+  requests; not for routine code changes or isolated feature documentation.
 ---
 
 # Project Documentation
@@ -18,9 +18,9 @@ stack-specific template: document what applies, make adaptations explicit, and
 do not impose conventions that the project does not use.
 
 Use this skill only when the user asks to document, initialize, inventory, or
-refresh project-wide guidance, or asks how project conventions and installed
-skills fit together. Do not silently rewrite project documentation during
-routine implementation work.
+refresh project-wide guidance, record a durable project decision in an ADR, or
+asks how project conventions and installed skills fit together. Do not silently
+rewrite project documentation during routine implementation work.
 
 ## Related Skills
 
@@ -33,7 +33,8 @@ but cannot faithfully summarize detailed rules from skills it cannot inspect.
 Whenever those domains apply:
 
 - Use `nextjs-colocation-architecture` as the source of truth for architecture
-  decisions and its project-guide section.
+  rules and its project-guide section. An ADR records a project's decision; it
+  does not replace the skill's architecture rules.
 - Use `nextjs-colocation-migration` for migration guidance and its scope.
 - Inspect the relevant skill instructions before summarizing or applying them.
   Do not treat this skill's short descriptions as a substitute for their
@@ -116,7 +117,44 @@ Use the guide to help a contributor answer: what is this project, where should
 I work, which guidance applies, how do I validate a change, and what must I
 preserve?
 
-### 4. Choose and update the right documents
+### 4. Record a durable decision (ADR)
+
+Use an Architecture Decision Record (ADR) when the user explicitly asks to
+record a durable project or architecture decision. Do not create an ADR for
+every implementation choice, routine code change, or temporary observation.
+
+- Inspect existing ADRs, indexes, templates, naming, statuses, and project
+  instructions first. Follow the established convention and update its index
+  when applicable; do not create a competing decision log.
+- If no ADR convention exists, choose a location consistent with the project's
+  documentation layout. Use `docs/adr/` only when it fits that layout; ask the
+  user when there are materially different plausible sources of truth.
+- Ground the record in evidence and explicit user decisions. Never turn an
+  observed pattern or the agent's recommendation into an accepted decision.
+  If the decision is not final, mark it as proposed and make unresolved points
+  explicit rather than implying approval.
+- Keep each ADR focused on one coherent decision. Use the project's template
+  when present; otherwise use this concise structure:
+
+  ```md
+  # ADR-NNN: Decision title
+
+  - Status: Proposed | Accepted | Rejected | Superseded
+  - Date: YYYY-MM-DD
+
+  ## Context
+  ## Decision
+  ## Alternatives considered
+  ## Consequences
+  ## References
+  ```
+
+- When a decision supersedes an earlier ADR, preserve the earlier record and
+  link the two. Update the canonical project guide only when the decision
+  changes ongoing contributor guidance or the user requests it; summarize and
+  link to the ADR instead of duplicating its full rationale.
+
+### 5. Choose and update the right documents
 
 - Respect the project's existing documentation layout and preference. Update
   the existing canonical guide instead of creating a competing source of truth.
@@ -152,7 +190,7 @@ preserve?
 - Add a link from the existing README or other entry point when appropriate.
   Avoid creating multiple copies of the same guide.
 
-### 5. Verify and report
+### 6. Verify and report
 
 - Check that documented commands exist in project configuration and that
   statements about structure and conventions match inspected evidence.

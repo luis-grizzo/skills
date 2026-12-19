@@ -22,8 +22,10 @@ do not affect project structure.
 
 Use the project documentation skill to initialize or refresh a consuming
 project's guide, including an adapted summary of the architecture skill where
-applicable. For full alignment with this repository's standards, install it
-alongside the architecture and migration skills:
+applicable, or to record an explicitly requested durable project decision as
+an ADR. It follows existing ADR conventions and avoids treating proposals as
+accepted decisions. For full alignment with this repository's standards,
+install it alongside the architecture and migration skills:
 
 ```bash
 npx skills add luis-grizzo/skills --skill nextjs-colocation-documentation

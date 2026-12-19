@@ -48,6 +48,27 @@
         "It does not invent or claim detailed architecture rules that are unavailable.",
         "It identifies the missing skill and explains the documentation is only partially aligned until it is loaded."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Record an explicitly approved durable project decision as an ADR. The repository already has an ADR directory, an index, and a template.",
+      "expected_output": "An ADR following the existing location, template, status, and index conventions, with evidence and references; the canonical guide is updated only if ongoing contributor guidance changes.",
+      "assertions": [
+        "It follows the existing ADR convention rather than creating a second decision log or imposing a new template.",
+        "It records only the decision explicitly approved by the user and links relevant evidence.",
+        "It updates the ADR index when the repository convention calls for it.",
+        "It does not duplicate the full ADR rationale in the project guide."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Document an architectural decision, but the team has not chosen between the two options discussed. There is no ADR convention in the repository.",
+      "expected_output": "A clearly marked proposed ADR using a location consistent with the repository's documentation layout, with both alternatives and unresolved points recorded; it does not claim either option was accepted.",
+      "assertions": [
+        "It does not invent or mark a final decision as accepted.",
+        "It distinguishes the known context, alternatives, and unresolved choice.",
+        "It avoids creating a competing guide or decision log and asks the user if the appropriate canonical location is materially ambiguous."
+      ]
     }
   ]
 }

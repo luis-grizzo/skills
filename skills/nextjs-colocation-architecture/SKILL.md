@@ -227,5 +227,9 @@ Apply these rules whenever creating, moving, or refactoring project code.
   architecture section. If that skill is unavailable, ask the user to install
   or load it before changing project guides. This skill remains the source of
   truth for the architecture rules summarized there.
+- When the user explicitly asks to record a durable architecture decision, use
+  `nextjs-colocation-documentation` for the ADR workflow. Do not create ADRs
+  during routine implementation or treat an unapproved recommendation as a
+  recorded decision.
 - If existing guidance conflicts with these rules, surface the discrepancy
   instead of silently replacing it.
