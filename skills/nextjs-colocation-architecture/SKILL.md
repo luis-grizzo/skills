@@ -59,6 +59,10 @@ for the user. Keep the implementation summary concise.
   Zod validation, guards, repository/service calls, and `revalidatePath`.
 - Use `_repositories/` for ORM/database reads and writes. Export only async
   functions; do not use classes.
+- Use a scope-local `_lib/` for infrastructure or third-party clients and
+  singletons used only within that private scope. Use `lib/` at
+  `<source-root>/` only when those clients are shared with source-root modules
+  outside `app/`.
 - Use `_services/` for server-side external HTTP API calls and complex
   orchestration shared by Server Actions and API Routes.
 - Use `_clients/` for HTTP wrappers executed in the browser, whether they call
@@ -66,8 +70,8 @@ for the user. Keep the implementation summary concise.
   containing their consumers; promote to `clients/` when globally shared.
   `_clients/` means wrappers that are called by browser code. Do not use
   `.client.ts` as a convention for infrastructure or third-party clients:
-  those belong in `lib/` under names that describe their role, such as
-  `database.ts`, `stripe.ts`, or `auth.ts`.
+  those belong in the appropriate `_lib/` or `lib/` under names that describe
+  their role, such as `database.ts`, `stripe.ts`, or `auth.ts`.
 - Never fetch internal `/api/...` routes from server code; call the service or
   repository directly. Browser code may call internal API Routes; those routes
   must enforce server-side validation, authentication, and authorization as
@@ -127,7 +131,7 @@ project-root/
 │   │       │   └── api/payments/route.ts
 │   │       └── (account)/profile/page.tsx
 │   ├── components/submit-button.tsx
-│   └── lib/database.ts
+│   │   └── _lib/database.ts
 └── tests/
     ├── e2e/orders.spec.ts
     └── setup.ts
@@ -147,13 +151,17 @@ project-root/
   - Global: `<source-root>/<folder>/` when consumers span `app/` and other
     source scopes, or otherwise share the source root as their nearest common
     ancestor.
-- Global folders under `<source-root>/` are `components/`, `actions/`,
+- Use global folders under `<source-root>/`—such as `components/`, `actions/`,
   `repositories/`, `services/`, `clients/`, `schemas/`, `guards/`, `types/`,
-  `enums/`, `utils/`, and `hooks/`. On promotion, update imports and remove
-  private dependencies.
-- Reserve `<source-root>/lib/` for instantiating and exporting infrastructure or
-  third-party clients/singletons (database/ORM, auth, payment, email, storage).
-  Never place business rules or queries there.
+  `enums/`, `utils/`, and `hooks/`—only when consumers span `app/` and other
+  source scopes. On promotion, update imports and remove private dependencies.
+- Treat infrastructure clients like other artifacts for scope: use a private
+  `_lib/` at the smallest scope containing their consumers, or
+  `<source-root>/lib/` when consumers span `app/` and source-root modules such
+  as `proxy.ts` or `instrumentation.ts`. Keep `lib/` limited to instantiating
+  and exporting infrastructure or third-party clients/singletons
+  (database/ORM, auth, payment, email, storage); never put business rules or
+  queries there.
 - A wider scope must never import from a narrower scope: shared
   `<source-root>/*` modules must not import `<source-root>/app/**/_*`, nor may
   ancestor-private modules import descendant-private modules. Do not import
@@ -208,8 +216,8 @@ project-root/
   `_services/`, `waitlist.ts` in `_schemas/`, and `format-birth-date.ts` in
   `_utils/`. When a responsibility is ambiguous, make the name more descriptive
   instead of adding a standardized semantic suffix. Do not use `.client.ts` for
-  infrastructure or third-party clients in `lib/`; use a name such as
-  `database.ts`, `stripe.ts`, or `auth.ts`.
+  infrastructure or third-party clients in `_lib/` or `lib/`; use a name such
+  as `database.ts`, `stripe.ts`, or `auth.ts`.
 - Preserve the explicit exceptions: `index.ts`, Next.js entry filenames, hooks'
   specific naming conventions, and the test filename conventions above.
 

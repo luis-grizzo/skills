@@ -82,12 +82,22 @@
     },
     {
       "id": 9,
-      "prompt": "Name files for a font utility in _utils/, a database singleton in lib/, and a browser API wrapper in a route-local _clients/ folder. Avoid category suffixes unless the exception is required.",
-      "expected_output": "Kebab-case responsibility names; folder categories provide context; lib infrastructure has a descriptive name and no .client.ts suffix.",
+      "prompt": "Name files for a font utility in _utils/, an app-private database singleton in _lib/, and a browser API wrapper in a route-local _clients/ folder. Avoid category suffixes unless the exception is required.",
+      "expected_output": "Kebab-case responsibility names; folder categories provide context; scoped lib infrastructure has a descriptive name and no .client.ts suffix.",
       "assertions": [
         "The utility and browser wrapper use descriptive kebab-case names without standardized category suffixes.",
-        "Infrastructure in lib/ is named for its responsibility, such as database.ts or stripe.ts, rather than database.client.ts.",
-        "_clients/ is identified as browser-called wrappers, not infrastructure clients in lib/."
+        "Infrastructure in _lib/ is named for its responsibility, such as database.ts or stripe.ts, rather than database.client.ts.",
+        "_clients/ is identified as browser-called wrappers, not infrastructure clients in _lib/."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "An observability SDK client is used by app routes and instrumentation.ts at the source root. A payment SDK client is used only by app routes. Where should each client live?",
+      "expected_output": "Place the shared observability client in source-root lib/ and the app-only payment client in app/_lib/, without duplicating either client.",
+      "assertions": [
+        "The observability client is placed in source-root lib/ because its consumers span app/ and a source-root module.",
+        "The payment client is placed in app/_lib/ because all its consumers are within app/.",
+        "The answer does not create mirrored copies of either client."
       ]
     }
   ]
