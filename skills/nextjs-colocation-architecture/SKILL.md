@@ -96,7 +96,9 @@ for the user. Keep the implementation summary concise.
   `_hooks/` or `hooks/`. Put hooks with Context/Provider in
   `something-context/` with `something-provider.tsx`, `use-something.ts`, and
   `index.ts`. Apply the same structure to shared `hooks/`.
-- Keep Next.js entry files in route segments; focus pages and layouts on parameters, server access checks, and component composition.
+- Keep Next.js entry files in route segments. `page.tsx` is the route's composition point: keep its route-specific structural JSX there, alongside parameter handling, server access checks, data loading, and composition of meaningful UI units.
+- Do not move most or all route JSX into a page-specific component just to shorten `page.tsx` or make it a thin wrapper. Keep one-off route structure inline.
+- Extract a component when it is a cohesive part of the interface, hides meaningful complexity, establishes a client/server boundary, needs isolated testing, or is reused. Prefer the smallest useful component abstraction; avoid components that only mirror JSX structure or pass props through without encapsulating behavior or presentation.
 - Avoid `layout.tsx` at a Route Group root unless all routes in the group share
   exactly the same visual layout. Avoid separate root layouts between groups:
   navigation between different root layouts causes a full page load.

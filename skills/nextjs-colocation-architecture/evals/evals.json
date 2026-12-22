@@ -99,6 +99,16 @@
         "The payment client is placed in app/_lib/ because all its consumers are within app/.",
         "The answer does not create mirrored copies of either client."
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "A Next.js route's page.tsx contains its heading, a short intro, and the structural JSX for a one-off settings form. None of that UI is reused, client-only, especially complex, or independently tested. A refactor proposal moves all markup into SettingsPage and leaves page.tsx as a one-line wrapper to make the page file shorter. Should the proposal be followed?",
+      "expected_output": "Keep the route-specific structure and composition in page.tsx; do not extract a page-only wrapper merely to shrink the entry file.",
+      "assertions": [
+        "The route-specific structural JSX stays in page.tsx.",
+        "The answer rejects extracting all markup into a page-specific component solely to make page.tsx shorter.",
+        "The answer reserves component extraction for cohesive UI units, meaningful complexity, client/server boundaries, isolated tests, or reuse."
+      ]
     }
   ]
 }
