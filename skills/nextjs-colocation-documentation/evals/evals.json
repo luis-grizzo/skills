@@ -69,6 +69,27 @@
         "It distinguishes the known context, alternatives, and unresolved choice.",
         "It avoids creating a competing guide or decision log and asks the user if the appropriate canonical location is materially ambiguous."
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Organize project documentation for developers and agents. The project already has a README, a docs index, a conventions guide, an ADR directory, and configuration for a database and an external email service. The team has explicitly agreed to one naming rule; another pattern is only observed in code.",
+      "expected_output": "A navigable documentation structure that reuses existing sources, covers the evidenced stack, integrations, and agreements, and links agent guidance to the same canonical material.",
+      "assertions": [
+        "It updates or links the existing documentation and index instead of creating competing sources or an unnecessary fixed directory tree.",
+        "It documents the services' evidenced purposes, integration boundaries, and configuration variable names without recording secret values or guessing unknowns.",
+        "It distinguishes the agreed naming rule from the merely observed pattern and links to supporting evidence.",
+        "It makes the relevant topics discoverable from the entry point and agent instructions without duplicating full guidance."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Organize docs for a small project with one existing README and two conflicting statements about the deployment process. No owner or documentation maintenance process is recorded.",
+      "expected_output": "A proportionate organization that reuses the README, reports the deployment conflict and unknown ownership, and does not invent an authoritative process.",
+      "assertions": [
+        "It surfaces both conflicting sources rather than silently choosing a deployment process.",
+        "It does not invent documentation ownership or a maintenance process.",
+        "It avoids empty topic files and unnecessary new documentation structure."
+      ]
     }
   ]
 }

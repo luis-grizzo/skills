@@ -21,11 +21,13 @@ App Router project. It is not intended for routine UI or styling changes that
 do not affect project structure.
 
 Use the project documentation skill to initialize or refresh a consuming
-project's guide, including an adapted summary of the architecture skill where
-applicable, or to record an explicitly requested durable project decision as
-an ADR. It follows existing ADR conventions and avoids treating proposals as
-accepted decisions. For full alignment with this repository's standards,
-install it alongside the architecture and migration skills:
+project's guide and organize discoverable documentation for developers and
+agents, including project agreements, standards, stack, and third-party
+integrations. It can also summarize the architecture skill where applicable
+or record an explicitly requested durable project decision as an ADR. It
+respects existing sources and ADR conventions and avoids treating proposals as
+accepted decisions. For full alignment with this repository's standards, install
+it alongside the architecture and migration skills:
 
 ```bash
 npx skills add luis-grizzo/skills --skill nextjs-colocation-documentation

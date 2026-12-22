@@ -4,9 +4,10 @@ license: MIT
 description: >-
   Document or refresh a consuming project's guide using this repository's
   shared standards, adapted to the project's actual stack, structure, skills,
-  and agreements. Use for explicit project-wide documentation, onboarding,
-  inventory, documentation-alignment, or durable project-decision record
-  requests; not for routine code changes or isolated feature documentation.
+  agreements, and integrations. Use for explicit project-wide documentation
+  or organization, onboarding, inventory, documentation-alignment, or
+  durable project-decision record requests; not for routine code changes or
+  isolated feature documentation.
 ---
 
 # Project Documentation
@@ -74,6 +75,12 @@ Before proposing or editing documentation, inspect:
   CI workflows to verify setup and validation commands.
 - Architecture-relevant entry points, integrations, data flows, and tests, when
   they are needed to document project behavior.
+- Existing documentation locations, indexes, audiences, ownership, and
+  overlapping or conflicting sources. Identify how contributors and agents
+  discover the authoritative information.
+- Dependency manifests, integration configuration, environment variable names,
+  and deployment configuration for the stack and third-party services. Never
+  copy secret values or sensitive connection details into documentation.
 - Installed or available skills and their descriptions/instructions. Determine
   which apply, what they expect, and any project-specific adaptations.
 
@@ -86,6 +93,8 @@ Record the facts needed to explain how the shared standard applies:
 
 - Project purpose, scope, and major boundaries.
 - Stack and significant runtime or deployment contexts.
+- Third-party services and their purposes, integration boundaries, and
+  environment-specific dependencies where verifiable.
 - Main areas of the repository and where key responsibilities live.
 - The commands and workflows contributors actually use.
 - Important architectural boundaries, contracts, and conventions supported by
@@ -117,7 +126,55 @@ Use the guide to help a contributor answer: what is this project, where should
 I work, which guidance applies, how do I validate a change, and what must I
 preserve?
 
-### 4. Record a durable decision (ADR)
+### 4. Organize project knowledge
+
+Make documentation discoverable and maintainable for both developers and
+agents. First map existing sources to the topics below; reuse and link them
+instead of creating parallel documents. When the request includes organizing
+project documentation, fill evidenced gaps in the appropriate existing
+documents or add focused documents where needed. Choose names and locations
+that fit the project; do not create empty files or impose a fixed tree.
+
+- **Entry point and navigation:** README and, when useful, a documentation
+  index linking to the canonical guide, topic documents, and decision records.
+  Keep onboarding and frequently needed commands easy to find.
+- **Project overview and architecture:** purpose, repository map, major
+  components, boundaries, and important flows; link to detailed sources.
+- **Stack and operations:** relevant languages, frameworks, runtimes, data
+  stores, tooling, environments, setup, and verified development, test, build,
+  and deployment workflows where documented.
+- **Agreements and project-specific standards:** explicit team decisions,
+  conventions, contracts, invariants, exceptions, and validation expectations.
+  Distinguish accepted agreements from observed patterns and proposals; link
+  to the relevant instructions, configuration, tests, or ADRs.
+- **Third-party services:** for each relevant integration, document its
+  purpose, where it is used, ownership or operational references when known,
+  required configuration by variable name, environments, and important
+  boundaries or failure considerations supported by evidence. Link to the
+  authoritative setup or runbook. Do not include credentials, tokens, secret
+  values, or sensitive connection details; identify missing information
+  without guessing.
+- **Decisions and change history:** link to existing ADRs and explain how to
+  find durable decisions. Record new ADRs only as described below.
+- **Agent guidance:** keep instructions concise and actionable, pointing to
+  the same canonical human-readable sources for details. Explain applicable
+  skills and local adaptations without duplicating their full instructions.
+
+An illustrative layout, only if compatible with the project, is a root
+`README.md` linking to a `docs/` index and focused architecture, conventions,
+stack, and integrations documents, plus the existing ADR location. Smaller
+projects can cover these topics in fewer files. Avoid splitting closely related
+information just to match this example.
+
+For each topic, identify one canonical source and link to it from the entry
+point and relevant agent instructions using valid relative links. When sources
+conflict, surface the conflict and its evidence rather than choosing an
+authority without approval. Preserve existing links and content outside the
+requested scope; do not move or delete documentation merely to fit a layout.
+Document how to keep information current and who maintains it only when the
+project has established that process or ownership; otherwise flag the gap.
+
+### 5. Record a durable decision (ADR)
 
 Use an Architecture Decision Record (ADR) when the user explicitly asks to
 record a durable project or architecture decision. Do not create an ADR for
@@ -154,7 +211,7 @@ every implementation choice, routine code change, or temporary observation.
   changes ongoing contributor guidance or the user requests it; summarize and
   link to the ADR instead of duplicating its full rationale.
 
-### 5. Choose and update the right documents
+### 6. Choose and update the right documents
 
 - Respect the project's existing documentation layout and preference. Update
   the existing canonical guide instead of creating a competing source of truth.
@@ -174,9 +231,9 @@ every implementation choice, routine code change, or temporary observation.
 
 - If the section is absent, add it without altering unrelated instructions.
   On refresh, edit only the content inside this skill's markers and any other
-  marker sections explicitly owned by applicable skills. Update other
-  documentation, such as an entry-point link, only when needed for the
-  requested documentation task.
+  marker sections explicitly owned by applicable skills. When organizing or
+  updating other project documentation is explicitly requested, make targeted
+  changes to those documents as needed, preserving unrelated content.
 - When `nextjs-colocation-architecture` applies, include a concise project
   tree and practical, project-adapted architecture summary inside:
 
@@ -190,12 +247,15 @@ every implementation choice, routine code change, or temporary observation.
 - Add a link from the existing README or other entry point when appropriate.
   Avoid creating multiple copies of the same guide.
 
-### 6. Verify and report
+### 7. Verify and report
 
 - Check that documented commands exist in project configuration and that
   statements about structure and conventions match inspected evidence.
 - Ensure the guide distinguishes agreements, observed behavior, recommendations,
   and unknowns; includes applicable skills; and links to the right sources.
+- Check that topic documents and agent guidance point to the same canonical
+  sources, links resolve, integration details contain no secrets, and relevant
+  gaps or conflicts are identified.
 - Run documentation checks only if the project provides them. Do not run
   unrelated builds or tests for a documentation-only change.
 - Summarize documents created or updated, key adaptations, unresolved
