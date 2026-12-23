@@ -27,10 +27,15 @@ duplicate or invent a competing destination architecture.
   Identify UI, hooks, actions, persistence, server services, browser HTTP
   clients, shared schemas/types, and infrastructure separately. Split mixed
   modules only when necessary to maintain their runtime boundaries.
-- Map each artifact to the smallest destination scope containing its actual
-  consumers, using the architecture skill. Identify dependencies that must be
-  promoted or decoupled; do not make a shared module depend on a private
-  descendant or sibling. Preserve the existing source-root choice.
+- Map each artifact to the smallest supported destination scope containing its
+  actual consumers, using the architecture skill. Identify dependencies that
+  must be promoted or decoupled; do not make a shared module depend on a private
+  descendant or sibling. Preserve the existing source-root and shared-folder
+  choices unless the requested migration explicitly changes them.
+- Do not translate each `features/` directory into a Route Group. Use groups
+  for meaningful application contexts, and place route-specific code in the
+  appropriate route segments. Preserve existing route locations unless moving
+  them is explicitly requested or approved.
 - Inventory public routes and API contracts before touching route handlers.
   Include URL and method, request/response shapes, status codes, headers,
   authentication and authorization, cache behavior, and relevant middleware,

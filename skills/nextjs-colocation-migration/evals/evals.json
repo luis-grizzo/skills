@@ -8,6 +8,7 @@
       "assertions": [
         "The plan uses nextjs-colocation-architecture as the destination source of truth.",
         "It classifies the browser wrapper as a client and server API code as a service rather than moving the whole integration to one folder.",
+        "It does not create a checkout Route Group merely to mirror features/checkout.",
         "Shared schemas are placed at the nearest common scope of their actual consumers without server-only dependencies.",
         "It includes import updates, dependency boundaries, and validation, without changing code for a plan-only request."
       ]
@@ -42,7 +43,7 @@
     },
     {
       "id": 5,
-      "prompt": "You proposed moving my existing API Routes into feature groups. I explicitly consent to those moves, but I have not approved changes to their public contracts.",
+      "prompt": "You proposed moving my existing API Routes into an appropriate context group. I explicitly consent to those moves, but I have not approved changes to their public contracts.",
       "expected_output": "The migration may move the routes as consented while preserving their contracts and validating their routing behavior.",
       "assertions": [
         "The response permits the explicitly consented route moves rather than treating existing locations as immovable.",
